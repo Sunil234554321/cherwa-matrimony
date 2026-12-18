@@ -58,7 +58,7 @@ async function boot(){
   go()});
 }
 async function sendOtp(){const m=$('#mb').value;if(!/^[6-9]\d{9}$/.test(m)||!$('#cs').checked)return alert(L('सही नंबर डालें और सहमति दें','Enter a valid number and accept consent'));
- try{if(window.rv)window.rv.clear();window.rv=new fb.RecaptchaVerifier(AU,'rc',{size:'invisible'});conf=await fb.signInWithPhoneNumber(AU,'+91'+m,window.rv);$('#o2').style.display='block'}catch(e){alert(e.code||e.message)}}
+ try{try{if(window.rv)window.rv.clear()}catch(x){}const o=$('#rc'),n=document.createElement('div');n.id='rc';o.replaceWith(n);window.rv=new fb.RecaptchaVerifier(AU,'rc',{size:'invisible'});conf=await fb.signInWithPhoneNumber(AU,'+91'+m,window.rv);$('#o2').style.display='block'}catch(e){alert(e.code||e.message)}}
 async function verOtp(){try{await conf.confirm($('#otp').value.trim())}catch(e){alert(L('गलत OTP','Wrong OTP'))}}
 async function next(){
  if(step==0&&(age(draft.dob)<18||!draft.name||!draft.dist||draft.dist=='चयन करें')){alert(L('नाम, जन्म तिथि (18+) और जिला आवश्यक','Name, DOB (18+) and district required'));return}
